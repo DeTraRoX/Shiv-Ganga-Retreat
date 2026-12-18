@@ -153,6 +153,14 @@ const BookingPage = () => {
                 <h2 className="text-xl font-display font-bold text-teal-900 mb-4">
                   1. Select Room Category (2 Options)
                 </h2>
+                {rooms.length === 0 ? (
+                  <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+                    <p className="font-semibold mb-1">No rooms could be loaded from the server.</p>
+                    <p className="text-xs text-amber-800">
+                      {error || 'Please ensure the booking backend is running and seeded, then refresh this page.'}
+                    </p>
+                  </div>
+                ) : (
                 <div className="grid sm:grid-cols-2 gap-4">
                   {rooms.map((r) => {
                     const isSelected = activeRoom?._id === r._id;
@@ -204,6 +212,7 @@ const BookingPage = () => {
                     );
                   })}
                 </div>
+                )}
               </div>
 
               <form onSubmit={handleSubmit(onSubmit)} noValidate className="card-premium p-6 sm:p-8 space-y-6">

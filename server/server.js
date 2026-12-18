@@ -6,6 +6,7 @@ import rateLimit from 'express-rate-limit';
 import connectDB from './config/db.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { sanitizeInputs } from './middleware/security.js';
+import { ensureInitialSeed } from './services/bootstrapService.js';
 import { startChannelSyncScheduler } from './services/channelManagerService.js';
 
 import authRoutes from './routes/authRoutes.js';
@@ -23,6 +24,7 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
 await connectDB();
+await ensureInitialSeed();
 
 app.use(
   helmet({
@@ -31,10 +33,19 @@ app.use(
     frameguard: { action: 'deny' },
   })
 );
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+const configuredOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
   .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    ...configuredOrigins,
+    'https://shiv-ganga-retreat.onrender.com',
+    'https://hotelshivgangaretreat.com',
+    'https://www.hotelshivgangaretreat.com',
+  ])
+);
 
 app.use(
   cors({
