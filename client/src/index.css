@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-ink bg-cream antialiased selection:bg-gold-200 selection:text-teal-950;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-white font-semibold shadow-glow hover:brightness-110 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-2 border-teal-900 text-teal-900 font-semibold hover:bg-teal-900 hover:text-white transition-all duration-300;
+  }
+
+  .btn-outline-white {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-white/60 bg-white/10 backdrop-blur-md text-white font-semibold hover:bg-white hover:text-teal-950 transition-all duration-300;
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .card-premium {
+    @apply bg-white rounded-3xl shadow-card overflow-hidden transition-all duration-300 hover:shadow-premium;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2.5 text-gold-600 font-bold text-xs tracking-[0.22em] uppercase;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-stone-200 bg-white text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-gold-400/60 focus:border-gold-500 transition;
+  }
+
+  .label-field {
+    @apply block text-[11px] uppercase tracking-wider font-bold text-teal-900/80 mb-1.5;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
