@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '');
+const API_URL =
+  rawApiUrl.startsWith('http') && !rawApiUrl.endsWith('/api')
+    ? `${rawApiUrl}/api`
+    : rawApiUrl;
 
 export const saveBookingAccessToken = (bookingMongoId, token) => {
   if (bookingMongoId && token) {
@@ -15,6 +19,7 @@ export const getBookingAccessToken = (bookingMongoId) => {
 
 const api = axios.create({
   baseURL: API_URL,
+  timeout: 30000,
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -44,7 +49,11 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     const message =
-      error.response?.data?.message || error.message || 'Something went wrong';
+      error.response?.data?.message ||
+      (!error.response
+        ? 'Unable to connect to the booking server. If the server was sleeping, please wait 15–30 seconds and try again.'
+        : error.message) ||
+      'Something went wrong';
     return Promise.reject(new Error(message));
   }
 );
